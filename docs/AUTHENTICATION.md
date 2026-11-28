@@ -2,6 +2,8 @@
 
 [Back to the website overview](../README.md)
 
+The current production website is https://wayfarer-website.vercel.app. Its same-origin `/api/auth/*` routes run as Vercel Functions, while Firebase still handles identity and temporary handoff storage. See [Vercel setup](VERCEL.md) for server credentials and domain authorization.
+
 ## Authentication design
 
 1. Desktop generates a random verifier and state and sends only the SHA-256 verifier challenge to `POST /api/auth/begin`.

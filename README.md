@@ -11,7 +11,7 @@
 <p align="center">
   <a href="#a-small-tour">Explore</a> ·
   <a href="#preview-locally">Preview locally</a> ·
-  <a href="#from-source-to-a-live-site">Deploy</a> ·
+  <a href="docs/VERCEL.md">Vercel setup</a> ·
   <a href="docs/AUTHENTICATION.md">How sign-in works</a> ·
   <a href="https://github.com/VAbhijith2003github/wayfarer">Desktop repository</a>
 </p>
@@ -40,13 +40,14 @@ A Porcelain Blue website built around a simple question: **what is Wayfarer, and
 | Website and interactive previews | Built |
 | Authentication handoff backend | Implemented and covered by policy tests |
 | Companion desktop handoff adapter | Implemented in the [desktop repository](https://github.com/VAbhijith2003github/wayfarer) |
-| Hosting and function deployment | Still required |
+| Website hosting | Live at [wayfarer-website.vercel.app](https://wayfarer-website.vercel.app) |
+| Desktop authentication service | Vercel routes implemented · server credentials and domain authorization required |
 | Public Windows installer URL | Not selected yet |
 | Deployed Google sign-in → desktop return | Live verification required after deployment |
 | General public cloud accounts | Not open; preview access remains restricted |
 
 > [!NOTE]
-> **Code on GitHub is not a live deployment.** This repository does not publish Firebase resources, enable billing, or change existing Firestore rules.
+> **The website being live does not complete desktop sign-in.** Finish the [Vercel authentication setup](docs/VERCEL.md), then verify the app return. This change does not enable Firebase billing or replace existing Firestore rules.
 
 ## Preview locally
 
@@ -75,14 +76,14 @@ Open **[localhost:5180](http://localhost:5180)** to explore the site.
 
 | Step | Action | Guide |
 | :--- | :--- | :--- |
-| **Prepare Firebase** | Configure Hosting, preview UID, authorized domains, and function dependencies. | [Firebase setup](docs/DEPLOYMENT.md#firebase-setup) |
-| **Publish** | Deploy Hosting and the function without replacing Firestore rules. | [Deployment command](docs/DEPLOYMENT.md#firebase-setup) |
+| **Prepare Vercel** | Keep the repository root as the project root; use the included API routes and Node 22 runtime. | [Vercel setup](docs/VERCEL.md) |
+| **Connect Firebase** | Authorize the Vercel domain and set server-only credentials and the preview UID. | [Server configuration](docs/VERCEL.md#3-set-server-only-environment-variables) |
 | **Connect the desktop** | Configure `hostedAuthUrl` and verify the browser return. | [Desktop guide](https://github.com/VAbhijith2003github/wayfarer/blob/main/docs/CLOUD.md) |
 | **Add the installer** | Set a verified HTTPS release URL and its channel. | [Download setup](docs/DEPLOYMENT.md#downloads) |
 | **Add your domain** | Connect it to Hosting and update authentication configuration. | [Custom domain](docs/DEPLOYMENT.md#custom-domain) |
 
 > [!IMPORTANT]
-> The authentication function requires Firebase’s **Blaze billing plan** to deploy. Enabling billing remains the project owner’s decision. An empty backend account allowlist denies desktop handoffs by default.
+> The current deployment uses **Vercel Functions**, not Firebase Cloud Functions. The [alternate Firebase Hosting deployment](docs/DEPLOYMENT.md) requires Blaze for its Cloud Function. An empty or wildcard preview account allowlist is rejected by the Vercel backend.
 
 <details>
 <summary><strong>Why is the download button unavailable?</strong></summary>
@@ -131,9 +132,12 @@ wayfarer-website/
 │   ├── index.cjs           HTTP routes, Firebase Admin, and rate limits
 │   └── .env.example        Preview configuration template
 ├── test/                   Authentication policy tests
+├── api/auth/               Vercel begin, complete, and exchange endpoints
+├── server/                 Server-only credentials, storage, and HTTP handling
 ├── docs/                   Deployment and authentication guides
 ├── scripts/preview.cjs     Local static preview server
-└── firebase.json           Hosting, headers, and emulator settings
+├── vercel.json             Current Vercel deployment and security headers
+└── firebase.json           Alternate Firebase Hosting and emulator settings
 ```
 
 ## Privacy and product boundaries

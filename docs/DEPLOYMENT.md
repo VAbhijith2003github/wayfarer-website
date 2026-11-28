@@ -2,6 +2,8 @@
 
 [Back to the website overview](../README.md)
 
+> The website is currently deployed on **Vercel**. Follow the [Vercel authentication guide](VERCEL.md) for that deployment. The steps below are an alternative using Firebase Hosting and Cloud Functions.
+
 ## Firebase setup
 
 1. Select project `wayfarer-2223` and enable Firebase Hosting. The provided web address is `https://wayfarer-2223.web.app` once Hosting is deployed.
