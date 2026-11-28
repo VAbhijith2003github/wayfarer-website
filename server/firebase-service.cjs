@@ -26,10 +26,11 @@ function getFirebaseService() {
   if (service) return service;
   const config = readServerConfig();
   const { initializeApp, getApps, cert } = require('firebase-admin/app');
-  const { getFirestore, Timestamp } = require('firebase-admin/firestore');
+  const { initializeFirestore, Timestamp } = require('firebase-admin/firestore');
   const { getAuth } = require('firebase-admin/auth');
   const app = getApps().find(app => app.name === 'wayfarer-vercel') || initializeApp({ projectId: config.projectId, credential: cert(config.credential) }, 'wayfarer-vercel');
-  const db = getFirestore(app), auth = getAuth(app);
+  // Short-lived serverless requests use HTTPS rather than opening a gRPC channel.
+  const db = initializeFirestore(app, { preferRest: true }), auth = getAuth(app);
   const store = {
     async create(id, record) { await db.collection('desktopAuthRequests').doc(id).create({ ...record, deleteAfter: Timestamp.fromMillis(record.expiresAt) }); },
     async mutate(id, change) {
