@@ -1,0 +1,1 @@
+{"name":"wayfarer-website","version":"1.0.0","private":true,"description":"Wayfarer website and Firebase desktop authentication handoff","scripts":{"preview":"node scripts/preview.cjs","test":"node --test test"},"engines":{"node":">=22"}}
