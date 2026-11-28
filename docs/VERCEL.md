@@ -71,6 +71,8 @@ The test build registers `wayfarer-test://`; the existing installed app stays se
 
 The committed `vercel.json` enables `NODE_OPTIONS=--experimental-require-module` for function execution. Firebase Admin's authentication dependency loads the ESM-only `jose` package through CommonJS; Vercel disables that support by default. Without this flag, requests fail during startup with `AUTH_RUNTIME_ESM`. See [Vercel's Node.js runtime guidance](https://vercel.com/docs/functions/runtimes/node-js/advanced-node-configuration).
 
+Firestore read quota must also be available. A `RESOURCE_EXHAUSTED` response can cause SDK retries to outlast the function timeout, even when writes and token creation still work. Check **Firestore → Usage** before changing credentials or transport. Spark's free quotas reset around midnight Pacific time; see [Firestore quotas](https://firebase.google.com/docs/firestore/quotas).
+
 - Homepage and sign-in page still load after deployment.
 - Firebase accepts Google sign-in from the Vercel domain.
 - Begin returns an expiring request; no session token or verifier appears in the browser URL.
