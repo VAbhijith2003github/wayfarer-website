@@ -14,3 +14,4 @@ jobs:
       - run: npm ci --ignore-scripts
         working-directory: functions
       - run: node --check functions/index.cjs
+      - run: node -e "require('./functions/index.cjs')"
