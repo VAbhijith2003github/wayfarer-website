@@ -1,15 +1,108 @@
 {
-  "hosting":{
-    "public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],
-    "rewrites":[{"source":"/api/auth/**","function":{"functionId":"authBridge","region":"us-central1"}}],
-    "headers":[{"source":"**","headers":[
-      {"key":"X-Content-Type-Options","value":"nosniff"},
-      {"key":"Referrer-Policy","value":"no-referrer"},
-      {"key":"Permissions-Policy","value":"camera=(), microphone=(), geolocation=()"},
-      {"key":"Cross-Origin-Opener-Policy","value":"same-origin-allow-popups"},
-      {"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://*.googleapis.com; frame-src https://wayfarer-2223.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"}
-    ]}]
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/styles.css",
+        "destination": "/assets/css/site.css"
+      },
+      {
+        "source": "/auth.css",
+        "destination": "/assets/css/auth.css"
+      },
+      {
+        "source": "/assets/wayfarer.png",
+        "destination": "/assets/images/wayfarer.png"
+      },
+      {
+        "source": "/assets/Montserrat.ttf",
+        "destination": "/assets/fonts/Montserrat.ttf"
+      },
+      {
+        "source": "/assets/OFL.txt",
+        "destination": "/assets/fonts/OFL.txt"
+      },
+      {
+        "source": "/auth.js",
+        "destination": "/assets/js/auth.js"
+      },
+      {
+        "source": "/config.js",
+        "destination": "/assets/js/config.js"
+      },
+      {
+        "source": "/site.js",
+        "destination": "/assets/js/site.js"
+      },
+      {
+        "source": "/api/auth/**",
+        "function": {
+          "functionId": "authBridge",
+          "region": "us-central1"
+        }
+      }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=()"
+          },
+          {
+            "key": "Cross-Origin-Opener-Policy",
+            "value": "same-origin-allow-popups"
+          },
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://*.googleapis.com; frame-src https://wayfarer-2223.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+          }
+        ]
+      }
+    ]
   },
-  "functions":[{"source":"functions","codebase":"auth","ignore":["node_modules",".git",".env.example","*.test.*"]}],
-  "emulators":{"hosting":{"port":5180},"functions":{"port":5001},"firestore":{"port":8080},"auth":{"port":9099},"singleProjectMode":true}
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "auth",
+      "ignore": [
+        "node_modules",
+        ".git",
+        ".env.example",
+        "*.test.*"
+      ],
+      "predeploy": [
+        "npm run build:functions"
+      ]
+    }
+  ],
+  "emulators": {
+    "hosting": {
+      "port": 5180
+    },
+    "functions": {
+      "port": 5001
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "auth": {
+      "port": 9099
+    },
+    "singleProjectMode": true
+  }
 }

@@ -21,7 +21,7 @@ This command does not deploy Firestore rules. The backend uses the Admin SDK in 
 
 7. Configure Firestore TTL for `deleteAfter` in the `desktopAuthRequests` and `desktopAuthRateLimits` collection groups. Expiry is checked in code even if TTL deletion is delayed. TTL is cleanup, not the access-control mechanism.
 8. Keep direct client access to these two collections denied. The existing preview rules allow only the user's own `/users/{uid}` documents and therefore deny these collections already. Review rules before a multi-user launch; do not replace current rules with an allow-all rule.
-9. In the desktop test build's `firebase-config.json`, add `"hostedAuthUrl": "https://wayfarer-2223.web.app"` and restart that build. Hosted mode registers `wayfarer-test://`, so it cannot steal the installed app's future `wayfarer://` handler. The existing app code keeps localhost sign-in unless this option is explicitly configured.
+9. In the desktop test build's `src/config/firebase-config.json`, add `"hostedAuthUrl": "https://wayfarer-2223.web.app"` and restart that build. Hosted mode registers `wayfarer-test://`, so it cannot steal the installed app's future `wayfarer://` handler. The desktop now defaults to the public sign-in website and does not fall back to localhost.
 
 ## Downloads
 
@@ -29,4 +29,4 @@ Set `public/release.json` to a verified **HTTPS** installer/ZIP URL, version, ch
 
 ## Custom domain
 
-Connect a purchased domain in Firebase Hosting. Update `AUTH_ALLOWED_ORIGINS`, `public/config.js` (`authDomain` when using a custom authentication handler domain), the CSP `frame-src` in `firebase.json`, Firebase Authorized domains, and the Google OAuth redirect-handler URI. Then update the desktop `hostedAuthUrl` to the chosen site origin.
+Connect a purchased domain in Firebase Hosting. Update `AUTH_ALLOWED_ORIGINS`, `public/assets/js/config.js` (`authDomain` when using a custom authentication handler domain), the CSP `frame-src` in `firebase.json`, Firebase Authorized domains, and the Google OAuth redirect-handler URI. Then update the desktop `hostedAuthUrl` to the chosen site origin.

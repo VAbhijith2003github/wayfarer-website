@@ -1,1 +1,1 @@
-module.exports = require('../../server/vercel-handler.cjs').handlerFor('exchange');
+module.exports = require('../../src/server/vercel-handler.cjs').handlerFor('exchange');

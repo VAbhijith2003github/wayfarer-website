@@ -1,6 +1,6 @@
 'use strict';
 
-const { BridgeError } = require('../functions/bridge-core.cjs');
+const { BridgeError } = require('../auth/bridge-core.cjs');
 const { randomUUID } = require('node:crypto');
 function diagnosticCode(error, stage) {
   const message = String(error.message || '');

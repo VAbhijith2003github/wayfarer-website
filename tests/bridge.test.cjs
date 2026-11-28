@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const {createBridge,hash}=require('../functions/bridge-core.cjs');
+const {createBridge,hash}=require('../src/auth/bridge-core.cjs');
 function setup(){let now=1000,next=0;const data=new Map(),minted=[];
  const store={async create(id,value){assert.ok(!data.has(id));data.set(id,structuredClone(value))},async mutate(id,fn){const result=fn(structuredClone(data.get(id)));if(result.next)data.set(id,result.next);return result.value}};
  const bridge=createBridge({store,verifyToken:async token=>{if(token!=='firebase-id-token')throw Error();return{uid:'allowed-user'}},mintToken:async uid=>{minted.push(uid);return'custom-token'},allowedUids:['allowed-user'],now:()=>now,random:()=>String(++next).padStart(64,'a')});

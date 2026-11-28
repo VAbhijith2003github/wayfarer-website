@@ -121,24 +121,22 @@ The app keeps a secret verifier. The browser receives a short-lived, single-use 
 
 ```text
 wayfarer-website/
-├── public/                 Website pages and browser interactions
-│   ├── index.html          Product home and interactive workspace
-│   ├── sign-in.html        Browser sign-in page
-│   ├── auth.js             Firebase sign-in and desktop handoff
-│   ├── release.json        Installer URL and release information
-│   └── privacy.html        Current data-handling explanation
-├── functions/              Firebase authentication service
-│   ├── bridge-core.cjs     Requests, verifier checks, and expiry
-│   ├── index.cjs           HTTP routes, Firebase Admin, and rate limits
-│   └── .env.example        Preview configuration template
-├── test/                   Authentication policy tests
-├── api/auth/               Vercel begin, complete, and exchange endpoints
-├── server/                 Server-only credentials, storage, and HTTP handling
-├── docs/                   Deployment and authentication guides
-├── scripts/preview.cjs     Local static preview server
-├── vercel.json             Current Vercel deployment and security headers
-└── firebase.json           Alternate Firebase Hosting and emulator settings
+├── public/                 Stable HTML page routes and release metadata
+│   └── assets/             Browser JS, CSS, fonts and images
+├── src/
+│   ├── auth/               Shared authentication policy and handoff core
+│   └── server/             Vercel service, credentials and HTTP handling
+├── api/auth/               Thin Vercel endpoint adapters
+├── functions/              Optional Firebase Functions adapter
+│   └── lib/                Generated shared core; ignored by Git
+├── tests/                   Authentication and browser-flow checks
+├── scripts/                Build, validation and local preview
+├── docs/                   Deployment and architecture guides
+├── vercel.json             Production deployment and compatibility routes
+└── firebase.json           Alternative Firebase hosting and emulator setup
 ```
+
+See [the structure guide](docs/STRUCTURE.md) for the build flow and compatibility routes.
 
 ## Privacy and product boundaries
 
@@ -161,4 +159,4 @@ See the [privacy page](public/privacy.html) and [deployment guide](docs/DEPLOYME
 
 <p align="center"><strong>A little more room for what matters.</strong><br>Built by <a href="https://github.com/VAbhijith2003github">Abhijith</a>.</p>
 
-Private-source by default. Third-party assets retain their own licenses. Montserrat uses the [SIL Open Font License](public/assets/OFL.txt).
+Private-source by default. Third-party assets retain their own licenses. Montserrat uses the [SIL Open Font License](public/assets/fonts/OFL.txt).

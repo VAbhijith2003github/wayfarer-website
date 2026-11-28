@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createHttpHandler } = require('../server/http-handler.cjs');
-const { readServerConfig } = require('../server/firebase-service.cjs');
-const { BridgeError } = require('../functions/bridge-core.cjs');
+const { createHttpHandler } = require('../src/server/http-handler.cjs');
+const { readServerConfig } = require('../src/server/firebase-service.cjs');
+const { BridgeError } = require('../src/auth/bridge-core.cjs');
 function response() {
   return { statusCode: 200, headers: {}, setHeader(key, value) { this.headers[key] = value; }, status(value) { this.statusCode = value; return this; }, json(value) { this.body = value; return this; }, end() { return this; } };
 }
@@ -72,7 +72,7 @@ test('runtime diagnostics identify the stage without logging raw error messages 
 });
 
 test('wrapped Firestore import failures expose only a controlled cause identifier', () => {
-  const { diagnosticCode } = require('../server/http-handler.cjs');
+  const { diagnosticCode } = require('../src/server/http-handler.cjs');
   assert.equal(diagnosticCode({ code: 'firestore/missing-dependencies', cause: { code: 'ENOENT', message: 'private-data' } }, 'initialize'), 'AUTH_FIRESTORE_IMPORT_MISSING_FILE');
   assert.equal(diagnosticCode({ code: 'firestore/missing-dependencies', cause: { code: 'private-data' } }, 'initialize'), 'AUTH_FIRESTORE_IMPORT_FAILED');
 });

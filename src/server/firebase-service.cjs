@@ -1,7 +1,7 @@
 'use strict';
 
 const { createHash } = require('node:crypto');
-const { createBridge, BridgeError } = require('../functions/bridge-core.cjs');
+const { createBridge, BridgeError } = require('../auth/bridge-core.cjs');
 let service;
 
 function readServerConfig(env = process.env) {

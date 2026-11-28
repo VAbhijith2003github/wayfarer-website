@@ -5,8 +5,15 @@
   "description": "Wayfarer website and Firebase desktop authentication handoff",
   "scripts": {
     "preview": "node scripts/preview.cjs",
-    "test": "node --test test/bridge.test.cjs test/http-handler.test.cjs test/auth-ui.test.cjs"
+    "build": "node scripts/build.cjs",
+    "build:functions": "node scripts/build-functions.cjs",
+    "test": "npm run build && node scripts/test.cjs"
   },
-  "engines": { "node": "22.x" },
-  "dependencies": { "@google-cloud/firestore": "9.4.1", "firebase-admin": "14.5.1" }
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "9.4.1",
+    "firebase-admin": "14.5.1"
+  }
 }

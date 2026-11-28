@@ -8,7 +8,7 @@ The website uses Vercel Functions for the desktop authentication handoff and Fir
 
 ## 1. Keep the repository root as the Vercel project root
 
-The project root must contain `package.json`, `vercel.json`, `api/`, `server/`, and `public/`. Do not set Vercel's Root Directory to `public`: that would exclude the API code. The output directory is `public`; Node runtime is 22.x.
+The project root must contain `package.json`, `vercel.json`, `api/`, `src/server/`, and `public/`. Do not set Vercel's Root Directory to `public`: that would exclude the API code. The output directory is `public`; build command is `npm run build`; Node runtime is 22.x.
 
 The API files map to:
 
@@ -57,7 +57,7 @@ Requests expire after five minutes in code, independently of cleanup. Configure 
 
 ## 5. Connect only the desktop test build first
 
-In the desktop test build's `firebase-config.json`, add:
+In the desktop test build's `src/config/firebase-config.json`, add:
 
 ```json
 "hostedAuthUrl": "https://wayfarer-website.vercel.app"

@@ -2,17 +2,74 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "outputDirectory": "public",
-  "buildCommand": "",
-  "env": { "NODE_OPTIONS": "--experimental-require-module" },
-  "functions": { "api/auth/*.js": { "maxDuration": 30 } },
-  "headers": [{
-    "source": "/(.*)",
-    "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "no-referrer" },
-      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-      { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" },
-      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://*.googleapis.com; frame-src https://wayfarer-2223.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" }
-    ]
-  }]
+  "buildCommand": "npm run build",
+  "env": {
+    "NODE_OPTIONS": "--experimental-require-module"
+  },
+  "functions": {
+    "api/auth/*.js": {
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://*.googleapis.com; frame-src https://wayfarer-2223.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/styles.css",
+      "destination": "/assets/css/site.css"
+    },
+    {
+      "source": "/auth.css",
+      "destination": "/assets/css/auth.css"
+    },
+    {
+      "source": "/assets/wayfarer.png",
+      "destination": "/assets/images/wayfarer.png"
+    },
+    {
+      "source": "/assets/Montserrat.ttf",
+      "destination": "/assets/fonts/Montserrat.ttf"
+    },
+    {
+      "source": "/assets/OFL.txt",
+      "destination": "/assets/fonts/OFL.txt"
+    },
+    {
+      "source": "/auth.js",
+      "destination": "/assets/js/auth.js"
+    },
+    {
+      "source": "/config.js",
+      "destination": "/assets/js/config.js"
+    },
+    {
+      "source": "/site.js",
+      "destination": "/assets/js/site.js"
+    }
+  ]
 }

@@ -4,7 +4,7 @@ const {initializeApp}=require('firebase-admin/app');
 const {getAuth}=require('firebase-admin/auth');
 const {getFirestore,Timestamp}=require('firebase-admin/firestore');
 const {createHash}=require('node:crypto');
-const {createBridge,BridgeError}=require('./bridge-core.cjs');
+const {createBridge,BridgeError}=require('./lib/bridge-core.cjs');
 initializeApp();
 const db=getFirestore(),auth=getAuth();
 const store={

@@ -15,7 +15,7 @@ async function page({ failure = false, prepare = false, unavailable = false } = 
   elements.get('#email-form').elements = { email: { value: 'test@example.com', checkValidity: () => true, focus() {} }, password: { value: '' } };
   const body = { dataset: { authState: 'ready' } };
   const document = { body, querySelector: selector => { assert.ok(elements.has(selector), selector); return elements.get(selector); } };
-  const source = fs.readFileSync(path.join(__dirname, '../public/auth.js'), 'utf8').replace(/^import .*;\r?$/gm, '');
+  const source = fs.readFileSync(path.join(__dirname, '../public/assets/js/auth.js'), 'utf8').replace(/^import .*;\r?$/gm, '');
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
   const execute = new AsyncFunction('document', 'location', 'initializeApp', 'getAuth', 'GoogleAuthProvider',
     'signInWithPopup', 'signInWithEmailAndPassword', 'sendPasswordResetEmail', 'setPersistence', 'inMemoryPersistence',
