@@ -1,13 +1,23 @@
 'use strict';
 
 const { BridgeError } = require('../functions/bridge-core.cjs');
+const { randomUUID } = require('node:crypto');
+function diagnosticCode(error, stage) {
+  const message = String(error.message || '');
+  if (error.code === 'MODULE_NOT_FOUND' || error.code === 'ERR_MODULE_NOT_FOUND') return 'AUTH_RUNTIME_DEPENDENCY_MISSING';
+  if (error.code === 'app/invalid-credential' || /private key|PEM|decoder routines/i.test(message)) return 'AUTH_PRIVATE_KEY_INVALID';
+  if (/invalid_grant|invalid jwt|invalid signature/i.test(message)) return 'AUTH_SERVER_CREDENTIAL_REJECTED';
+  if (error.code === 7 || /permission.denied/i.test(message)) return 'AUTH_DATABASE_PERMISSION_DENIED';
+  if (error.code === 8 || /resource.exhausted|quota/i.test(message)) return 'AUTH_QUOTA_EXCEEDED';
+  return stage === 'initialize' ? 'AUTH_INITIALIZATION_FAILED' : stage === 'rate-limit' ? 'AUTH_STORAGE_FAILED' : 'AUTH_OPERATION_FAILED';
+}
 const productionOrigins = ['https://wayfarer-website.vercel.app', 'https://wayfarer-2223.web.app', 'https://wayfarer-2223.firebaseapp.com'];
 const header = (request, name) => {
   const value = request.headers?.[name.toLowerCase()];
   return Array.isArray(value) ? value[0] : value;
 };
 
-function createHttpHandler({ operation, getService, allowedOrigins = productionOrigins, allowLocal = false }) {
+function createHttpHandler({ operation, getService, allowedOrigins = productionOrigins, allowLocal = false, logError = value => console.error(JSON.stringify(value)) }) {
   if (!['begin', 'complete', 'exchange'].includes(operation)) throw Error('Unknown authentication operation.');
   return async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
@@ -36,16 +46,23 @@ function createHttpHandler({ operation, getService, allowedOrigins = productionO
       }
       if (!body || typeof body !== 'object' || Array.isArray(body) || Buffer.byteLength(JSON.stringify(body)) > 8192) throw Error();
     } catch { return res.status(400).json({ error: 'Invalid request body.' }); }
+    let stage = 'initialize';
     try {
       const service = getService();
+      stage = 'rate-limit';
       await service.rateLimit(req, operation);
+      stage = operation;
       const bearer = header(req, 'authorization')?.match(/^Bearer (.+)$/)?.[1];
       return res.status(200).json(await service.bridge[operation](body, bearer));
     } catch (error) {
       if (error instanceof BridgeError) return res.status(error.status).json({ error: error.message });
       if (error.code === 'AUTH_CONFIG_MISSING') return res.status(503).json({ error: 'Desktop sign-in is not configured yet. Please try again later.' });
-      return res.status(503).json({ error: 'Could not finish sign-in. Please try again shortly or start a new request from Wayfarer.' });
+      const code = diagnosticCode(error, stage), reference = randomUUID();
+      // Only controlled identifiers are logged: never error objects, messages,
+      // request bodies, tokens, environment values, or service-account details.
+      logError({ event: 'wayfarer_auth_error', operation, stage, code, reference });
+      return res.status(503).json({ error: 'Could not finish sign-in. Please try again shortly or start a new request from Wayfarer.', code, reference });
     }
   };
 }
-module.exports = { createHttpHandler, productionOrigins, header };
+module.exports = { createHttpHandler, productionOrigins, header, diagnosticCode };

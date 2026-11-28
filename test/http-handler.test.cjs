@@ -10,7 +10,7 @@ const request = overrides => ({ method: 'POST', headers: { origin: 'https://wayf
 function setup(operation = 'begin') {
   let calls = 0, limited = 0;
   const service = { rateLimit: async () => { limited++; }, bridge: { [operation]: async (body, token) => ({ received: body.fixture, bearer: token || null }) } };
-  const handler = createHttpHandler({ operation, getService: () => { calls++; return service; } });
+  const handler = createHttpHandler({ operation, getService: () => { calls++; return service; }, logError: () => {} });
   return { handler, service, calls: () => calls, limited: () => limited };
 }
 test('Vercel-origin POST reaches the correct operation and carries no-store headers', async () => {
@@ -61,4 +61,12 @@ test('server configuration rejects wrong-project credentials and wildcard or emp
   for (const override of [{ CLOUD_ALLOWED_UIDS: '' }, { CLOUD_ALLOWED_UIDS: '*' }, { FIREBASE_PROJECT_ID: 'different-project' }, { FIREBASE_SERVICE_ACCOUNT_JSON: 'broken' }]) {
     assert.throws(() => readServerConfig({ ...env, ...override }), error => error.code === 'AUTH_CONFIG_MISSING');
   }
+});
+test('runtime diagnostics identify the stage without logging raw error messages or secrets', async () => {
+  const logs = [];
+  const handler = createHttpHandler({ operation: 'begin', getService: () => { const error = Error('sensitive-private-key-data'); error.code = 'MODULE_NOT_FOUND'; throw error; }, logError: entry => logs.push(entry) });
+  const res = response(); await handler(request(), res);
+  assert.equal(res.body.code, 'AUTH_RUNTIME_DEPENDENCY_MISSING');
+  assert.equal(logs[0].stage, 'initialize');
+  assert.ok(!JSON.stringify([logs, res.body]).includes('sensitive-private-key-data'));
 });
