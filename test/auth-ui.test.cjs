@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-async function page({ failure = false } = {}) {
+async function page({ failure = false, prepare = false, unavailable = false } = {}) {
   const elements = new Map();
   const html = fs.readFileSync(path.join(__dirname, '../public/sign-in.html'), 'utf8');
   for (const [, id] of html.matchAll(/id="([^"]+)"/g)) elements.set('#' + id, {
@@ -21,12 +21,16 @@ async function page({ failure = false } = {}) {
     'signInWithPopup', 'signInWithEmailAndPassword', 'sendPasswordResetEmail', 'setPersistence', 'inMemoryPersistence',
     'signOut', 'firebaseConfig', 'handoffBase', 'fetch', source);
   const user = { email: 'test@example.com', getIdToken: async () => 'fixture-token' };
-  let signedOut = 0;
-  await execute(document, { href: 'https://wayfarer.example/sign-in.html?request=' + 'a'.repeat(64) + '&state=' + 'b'.repeat(43) },
+  let signedOut = 0, beginCalls = 0;
+  const query = prepare ? 'challenge=' + 'd'.repeat(43) + '&scheme=wayfarer-test' : 'request=' + 'a'.repeat(64);
+  await execute(document, { href: 'https://wayfarer.example/sign-in.html?' + query + '&state=' + 'b'.repeat(43) },
     () => ({}), () => ({}), class { setCustomParameters() {} }, async () => ({ user }), async () => ({ user }), async () => {},
-    async () => {}, {}, async () => { signedOut++; }, {}, '/api/auth', async () => ({ ok: !failure,
-      json: async () => failure ? { error: 'Cloud quota reached.' } : { scheme: 'wayfarer-test', code: 'c'.repeat(64) } }));
-  return { elements, body, signedOut: () => signedOut };
+    async () => {}, {}, async () => { signedOut++; }, {}, '/api/auth', async url => {
+      if (url.endsWith('/begin')) { beginCalls++; return { ok: !unavailable, json: async () => unavailable
+        ? { error: 'Service unavailable.' } : { requestId: 'a'.repeat(64), expiresAt: Date.now() + 300000 } }; }
+      return { ok: !failure, json: async () => failure ? { error: 'Cloud quota reached.' } : { scheme: 'wayfarer-test', code: 'c'.repeat(64) } };
+    });
+  return { elements, body, signedOut: () => signedOut, beginCalls: () => beginCalls };
 }
 
 test('desktop confirmation replaces the form and exposes the one-time return action', async () => {
@@ -64,4 +68,17 @@ test('password recovery instructions and confirmation remain visible after the r
   assert.equal(p.body.dataset.authState, 'notice');
   assert.match(p.elements.get('#status').textContent, /reset link has been sent/);
   assert.equal(p.elements.get('#forgot').disabled, false);
+});
+
+test('browser prepares a desktop request and keeps sign-in disabled when the service is unavailable', async () => {
+  const ready = await page({ prepare: true });
+  assert.equal(ready.beginCalls(), 1);
+  assert.equal(ready.elements.get('#google').disabled, false);
+  await ready.elements.get('#google').handlers.click();
+  assert.equal(ready.body.dataset.authState, 'success');
+  const unavailable = await page({ prepare: true, unavailable: true });
+  assert.equal(unavailable.body.dataset.authState, 'error');
+  assert.equal(unavailable.elements.get('#google').disabled, true);
+  assert.equal(unavailable.elements.get('#retry-connection').hidden, false);
+  assert.match(unavailable.elements.get('#status').textContent, /unavailable/);
 });

@@ -6,8 +6,8 @@ The current production website is https://wayfarer-website.vercel.app. Its same-
 
 ## Authentication design
 
-1. Desktop generates a random verifier and state and sends only the SHA-256 verifier challenge to `POST /api/auth/begin`.
-2. Browser opens `sign-in.html?request=…&state=…` and signs in using Firebase.
+1. Desktop generates a random verifier and state, then immediately opens `sign-in.html?challenge=…&state=…&scheme=wayfarer-test`. The verifier remains in the desktop process.
+2. The browser sends the public challenge and state to `POST /api/auth/begin`, then enables Firebase sign-in once the request is ready. Preparation has a 12-second timeout and a visible retry action; existing request-ID links remain supported.
 3. `POST /api/auth/complete` verifies the browser's Firebase ID token, the preview allowlist, state, request expiry, and pending status. It returns a random one-time code; only its hash is stored.
 4. The website's **Open Wayfarer** link carries the request ID, state, and short-lived code. It contains no Google token, Firebase session token, refresh token, or password.
 5. Desktop exchanges the code together with its secret verifier. A Firestore transaction consumes the request once. Firebase Admin mints a custom token for the **same existing UID**. Desktop exchanges it for a normal Firebase ID/refresh session and stores that session using Windows-protected storage.

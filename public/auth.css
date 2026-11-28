@@ -27,3 +27,7 @@
 .auth-page :focus-visible{outline:2px solid #6b8bb8;outline-offset:4px}.auth-page [hidden]{display:none!important}
 @media(max-width:600px){.auth-page .site-header{padding:22px 24px}.auth-page .wordmark{font-size:22px}.auth-page .site-header>.text-link{font-size:12px}.auth-page .auth-layout{padding-top:18px;max-width:450px}.auth-page .auth-card{padding:28px 25px 24px;border-radius:16px}.auth-page .auth-card h1,.auth-page .auth-card h2{font-size:27px}.auth-page .auth-footer span{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){.auth-page *{transition:none!important;animation:none!important}}
+
+.auth-page #retry-connection{margin:12px 0 20px;background:transparent;border:1px solid #cdd9e9;color:#506f9e}
+.auth-page[data-auth-state="busy"] .auth-status,.auth-page[data-auth-state="error"] .auth-status,.auth-page[data-auth-state="notice"] .auth-status{margin:0 0 20px}
+.auth-page .button:disabled{cursor:not-allowed}.auth-page[data-auth-state="busy"] .button:disabled{cursor:wait}
