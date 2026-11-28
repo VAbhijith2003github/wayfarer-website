@@ -69,6 +69,8 @@ The test build registers `wayfarer-test://`; the existing installed app stays se
 
 ## 6. Live verification checklist
 
+The committed `vercel.json` enables `NODE_OPTIONS=--experimental-require-module` for function execution. Firebase Admin's authentication dependency loads the ESM-only `jose` package through CommonJS; Vercel disables that support by default. Without this flag, requests fail during startup with `AUTH_RUNTIME_ESM`. See [Vercel's Node.js runtime guidance](https://vercel.com/docs/functions/runtimes/node-js/advanced-node-configuration).
+
 - Homepage and sign-in page still load after deployment.
 - Firebase accepts Google sign-in from the Vercel domain.
 - Begin returns an expiring request; no session token or verifier appears in the browser URL.

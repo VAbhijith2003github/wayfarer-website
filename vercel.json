@@ -3,6 +3,7 @@
   "framework": null,
   "outputDirectory": "public",
   "buildCommand": "",
+  "env": { "NODE_OPTIONS": "--experimental-require-module" },
   "functions": { "api/auth/*.js": { "maxDuration": 30 } },
   "headers": [{
     "source": "/(.*)",
