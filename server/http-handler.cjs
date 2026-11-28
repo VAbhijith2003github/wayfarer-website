@@ -4,6 +4,13 @@ const { BridgeError } = require('../functions/bridge-core.cjs');
 const { randomUUID } = require('node:crypto');
 function diagnosticCode(error, stage) {
   const message = String(error.message || '');
+  if (error.code === 'firestore/missing-dependencies') {
+    const causeCodes = { MODULE_NOT_FOUND: 'MISSING_MODULE', ERR_MODULE_NOT_FOUND: 'MISSING_MODULE', ERR_REQUIRE_ESM: 'ESM', ERR_REQUIRE_ASYNC_MODULE: 'ASYNC_MODULE', ERR_PACKAGE_PATH_NOT_EXPORTED: 'PACKAGE_EXPORT', ENOENT: 'MISSING_FILE' };
+    return 'AUTH_FIRESTORE_IMPORT_' + (causeCodes[error.cause?.code] || 'FAILED');
+  }
+  if (error.code === 'firestore/invalid-credential') return 'AUTH_FIRESTORE_CREDENTIAL_INVALID';
+  const runtimeCodes = { ENOENT: 'AUTH_RUNTIME_FILE_MISSING', ERR_PACKAGE_PATH_NOT_EXPORTED: 'AUTH_RUNTIME_PACKAGE_EXPORT', ERR_REQUIRE_ESM: 'AUTH_RUNTIME_ESM', ERR_REQUIRE_ASYNC_MODULE: 'AUTH_RUNTIME_ASYNC_MODULE' };
+  if (runtimeCodes[error.code]) return runtimeCodes[error.code];
   if (error.code === 'MODULE_NOT_FOUND' || error.code === 'ERR_MODULE_NOT_FOUND') return 'AUTH_RUNTIME_DEPENDENCY_MISSING';
   if (error.code === 'app/invalid-credential' || /private key|PEM|decoder routines/i.test(message)) return 'AUTH_PRIVATE_KEY_INVALID';
   if (/invalid_grant|invalid jwt|invalid signature/i.test(message)) return 'AUTH_SERVER_CREDENTIAL_REJECTED';

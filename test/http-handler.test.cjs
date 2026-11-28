@@ -70,3 +70,9 @@ test('runtime diagnostics identify the stage without logging raw error messages 
   assert.equal(logs[0].stage, 'initialize');
   assert.ok(!JSON.stringify([logs, res.body]).includes('sensitive-private-key-data'));
 });
+
+test('wrapped Firestore import failures expose only a controlled cause identifier', () => {
+  const { diagnosticCode } = require('../server/http-handler.cjs');
+  assert.equal(diagnosticCode({ code: 'firestore/missing-dependencies', cause: { code: 'ENOENT', message: 'private-data' } }, 'initialize'), 'AUTH_FIRESTORE_IMPORT_MISSING_FILE');
+  assert.equal(diagnosticCode({ code: 'firestore/missing-dependencies', cause: { code: 'private-data' } }, 'initialize'), 'AUTH_FIRESTORE_IMPORT_FAILED');
+});
