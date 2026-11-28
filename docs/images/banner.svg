@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="title desc">
+  <title id="title">Wayfarer website — a welcoming first step</title>
+  <desc id="desc">A Porcelain Blue banner illustrating the product website, download information, and secure browser sign-in.</desc>
+  <rect width="1280" height="400" rx="24" fill="#edf2f9"/>
+  <circle cx="1150" cy="60" r="235" fill="none" stroke="#dce5f0"/>
+  <circle cx="1150" cy="60" r="285" fill="none" stroke="#e3eaf4"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <path d="M62 51 72 70 62 89 52 70Z M62 51V89 M52 70H72" fill="none" stroke="#6d89ad" stroke-width="1.6"/>
+    <text x="87" y="78" fill="#526f95" font-size="19" letter-spacing="3">WAYFARER / WEBSITE</text>
+    <text x="52" y="155" fill="#293d55" font-size="46" font-weight="600" letter-spacing="-1.6">A welcoming</text>
+    <text x="52" y="211" fill="#293d55" font-size="46" font-weight="600" letter-spacing="-1.6">first step.</text>
+    <text x="54" y="257" fill="#657b95" font-size="19">Discover the app. Find your way in.</text>
+    <text x="54" y="288" fill="#657b95" font-size="19">One home for the Wayfarer experience.</text>
+    <rect x="53" y="324" width="137" height="30" rx="15" fill="#dce6f3"/>
+    <text x="121" y="344" text-anchor="middle" fill="#48658d" font-size="12" font-weight="600">PRODUCT WEBSITE</text>
+    <text x="210" y="344" fill="#70859e" font-size="13">FIREBASE HOSTING + AUTH</text>
+    <rect x="626" y="42" width="601" height="316" rx="13" fill="#f8faff" stroke="#cfdbea"/>
+    <path d="M639 42H1214Q1227 42 1227 55V69H626V55Q626 42 639 42" fill="#e7eef7"/>
+    <g fill="#a7bad2"><circle cx="643" cy="56" r="3"/><circle cx="654" cy="56" r="3"/><circle cx="665" cy="56" r="3"/></g>
+    <rect x="761" y="49" width="285" height="14" rx="4" fill="#f8faff"/>
+    <text x="903" y="59" text-anchor="middle" fill="#7a8fa8" font-size="8">Wayfarer · your personal workspace</text>
+    <text x="652" y="101" fill="#30455f" font-size="16">◇ Wayfarer.</text>
+    <g fill="#788ba3" font-size="8"><text x="950" y="98">Workspace</text><text x="1019" y="98">Download</text></g>
+    <rect x="1122" y="82" width="78" height="25" rx="5" fill="#e8eff8"/>
+    <text x="1161" y="98" text-anchor="middle" fill="#526f95" font-size="9">Sign in</text>
+    <text x="654" y="148" fill="#6b85a6" font-size="8" letter-spacing="1.3">A PERSONAL WORKSPACE</text>
+    <text x="652" y="186" fill="#30455f" font-size="29" font-weight="500">A little more room</text>
+    <text x="652" y="221" fill="#30455f" font-size="29" font-weight="500">for what matters.</text>
+    <text x="654" y="247" fill="#7a8fa8" font-size="10">Your plans, focus, journal, and habits. Together.</text>
+    <rect x="654" y="270" width="154" height="28" rx="5" fill="#526f9d"/>
+    <text x="731" y="289" fill="#fff" font-size="9" text-anchor="middle">Explore Wayfarer</text>
+    <rect x="982" y="139" width="218" height="180" rx="10" fill="#fff" stroke="#dce5f0"/>
+    <text x="1000" y="166" fill="#3e5673" font-size="15">Welcome back.</text>
+    <text x="1000" y="186" fill="#7a8fa8" font-size="9">Sign in to your workspace</text>
+    <rect x="999" y="205" width="183" height="29" rx="5" fill="#f5f8fd" stroke="#dce5f0"/>
+    <text x="1090" y="224" text-anchor="middle" fill="#526b8c" font-size="9">Continue with Google</text>
+    <rect x="999" y="246" width="183" height="23" rx="4" fill="#f5f8fd" stroke="#dce5f0"/>
+    <text x="1010" y="261" fill="#93a4ba" font-size="8">Email</text>
+    <rect x="999" y="281" width="183" height="23" rx="4" fill="#526f9d"/>
+    <text x="1090" y="296" text-anchor="middle" fill="#fff" font-size="8">Sign in</text>
+  </g>
+</svg>
