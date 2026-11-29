@@ -86,7 +86,7 @@ Public multi-user access, end-to-end encryption, and account deletion remain sep
 
 ## November 2026 project replacement
 
-The browser and desktop now target `wayfarer-11-2026`. Set `CLOUD_ALLOWED_UIDS=AopDWCX9wmgDhTXfnJSCUUglvKy2` and replace the Vercel service credential with one from this project. Old-project server configuration fails closed rather than silently reading the old database. Redeploy after importing the new environment.
+The browser and desktop now target `wayfarer-11-2026`. Set `CLOUD_ALLOWED_UIDS=87xIyB3vhoSuZQ8dr6RzsCSJ8rP2` and replace the Vercel service credential with one from this project. Old-project server configuration fails closed rather than silently reading the old database. Redeploy after importing the new environment.
 
 Authentication storage uses explicit REST calls, a nine-second shared storage deadline, and at most one compare-and-swap conflict retry. Quota errors stop subsequent storage calls in that server instance until the next Pacific day. A cheap pre-storage gate allows at most 10 requests per IP/operation/minute and 60 per runtime/minute. A shared counter limits admitted auth operations to 1,000 per Pacific day. Rejected requests can still read the counter; use hosting-level abuse controls for public release.
 
