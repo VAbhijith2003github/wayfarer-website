@@ -32,3 +32,5 @@ links remain usable. New pages reference the organized asset paths directly.
 
 The Firebase project, authentication flow, environment variables, access rules
 and user records are unchanged by this reorganization.
+
+The auth service uses Firebase Admin for token verification/minting and its bounded REST storage adapter for server-side handoffs. The unused direct Firestore SDK dependency and duplicate generated bridge alias have been removed. Browser authentication already uses the Firebase client SDK.
