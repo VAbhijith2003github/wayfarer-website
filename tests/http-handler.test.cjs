@@ -6,7 +6,7 @@ const { BridgeError } = require('../src/auth/bridge-core.cjs');
 function response() {
   return { statusCode: 200, headers: {}, setHeader(key, value) { this.headers[key] = value; }, status(value) { this.statusCode = value; return this; }, json(value) { this.body = value; return this; }, end() { return this; } };
 }
-const request = overrides => ({ method: 'POST', headers: { origin: 'https://wayfarer-website.vercel.app', 'content-type': 'application/json' }, body: { fixture: true }, ...overrides });
+const request = overrides => ({ method: 'POST', headers: { origin: 'https://wayfarer-website.vercel.app', 'content-type': 'application/json' }, body: { fixture: true, challenge: 'a'.repeat(43), state: 'b'.repeat(32), requestId: 'c'.repeat(64), code: 'd'.repeat(64), verifier: 'e'.repeat(43) }, ...overrides });
 function setup(operation = 'begin') {
   let calls = 0, limited = 0;
   const service = { rateLimit: async () => { limited++; }, bridge: { [operation]: async (body, token) => ({ received: body.fixture, bearer: token || null }) } };
@@ -55,7 +55,7 @@ test('missing configuration fails closed, but a valid handler module loads witho
   for (const operation of ['begin', 'complete', 'exchange']) assert.equal(typeof require('../api/auth/' + operation + '.js'), 'function');
 });
 test('server configuration rejects wrong-project credentials and wildcard or empty allowlists', () => {
-  const credential = { project_id: 'wayfarer-2223', client_email: 'fixture@fixture.iam.gserviceaccount.com', private_key: '-----BEGIN PRIVATE KEY-----\nnot-a-real-key\n-----END PRIVATE KEY-----' };
+  const credential = { project_id: 'wayfarer-11-2026', client_email: 'fixture@fixture.iam.gserviceaccount.com', private_key: '-----BEGIN PRIVATE KEY-----\nnot-a-real-key\n-----END PRIVATE KEY-----' };
   const env = { FIREBASE_SERVICE_ACCOUNT_JSON: JSON.stringify(credential), CLOUD_ALLOWED_UIDS: 'test-user' };
   assert.deepEqual(readServerConfig(env).allowedUids, ['test-user']);
   for (const override of [{ CLOUD_ALLOWED_UIDS: '' }, { CLOUD_ALLOWED_UIDS: '*' }, { FIREBASE_PROJECT_ID: 'different-project' }, { FIREBASE_SERVICE_ACCOUNT_JSON: 'broken' }]) {

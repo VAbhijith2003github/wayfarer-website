@@ -28,7 +28,7 @@ In Firebase Authentication → Settings → Authorized domains, add exactly:
 wayfarer-website.vercel.app
 ```
 
-Keep `authDomain` in the browser config as `wayfarer-2223.firebaseapp.com`. Google OAuth continues to return to `https://wayfarer-2223.firebaseapp.com/__/auth/handler`; the public page itself is on Vercel. A custom auth-handler domain is not required.
+Keep `authDomain` in the browser config as `wayfarer-11-2026.firebaseapp.com`. Google OAuth continues to return to `https://wayfarer-11-2026.firebaseapp.com/__/auth/handler`; the public page itself is on Vercel. A custom auth-handler domain is not required.
 
 ## 3. Set server-only environment variables
 
@@ -36,7 +36,7 @@ In **Vercel → wayfarer-website → Settings → Environment Variables**, add t
 
 | Name | Value |
 | --- | --- |
-| `FIREBASE_PROJECT_ID` | `wayfarer-2223` |
+| `FIREBASE_PROJECT_ID` | `wayfarer-11-2026` |
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | The complete JSON credential for a dedicated Firebase server service account |
 | `CLOUD_ALLOWED_UIDS` | The permitted Firebase preview UID(s), comma-separated |
 | `AUTH_ALLOWED_ORIGINS` | `https://wayfarer-website.vercel.app` |
@@ -83,3 +83,11 @@ Firestore read quota must also be available. A `RESOURCE_EXHAUSTED` response can
 - Persistent sign-in and existing local/cloud records remain intact.
 
 Public multi-user access, end-to-end encryption, and account deletion remain separate product work. Do not widen existing Firestore access rules as part of this deployment.
+
+## November 2026 project replacement
+
+The browser and desktop now target `wayfarer-11-2026`. Set `CLOUD_ALLOWED_UIDS=AopDWCX9wmgDhTXfnJSCUUglvKy2` and replace the Vercel service credential with one from this project. Old-project server configuration fails closed rather than silently reading the old database. Redeploy after importing the new environment.
+
+Authentication storage uses explicit REST calls, a nine-second shared storage deadline, and at most one compare-and-swap conflict retry. Quota errors stop subsequent storage calls in that server instance until the next Pacific day. A cheap pre-storage gate allows at most 10 requests per IP/operation/minute and 60 per runtime/minute. A shared counter limits admitted auth operations to 1,000 per Pacific day. Rejected requests can still read the counter; use hosting-level abuse controls for public release.
+
+The optional Firebase Functions adapter is generated from and uses the same canonical server implementation. Do not run an older adapter against the replacement project.

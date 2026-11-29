@@ -2,6 +2,8 @@
 
 const { BridgeError } = require('../auth/bridge-core.cjs');
 const { randomUUID } = require('node:crypto');
+const { validateRequest, createTrafficGate } = require('./traffic-gate.cjs');
+const trafficGate = createTrafficGate();
 function diagnosticCode(error, stage) {
   const message = String(error.message || '');
   if (error.code === 'firestore/missing-dependencies') {
@@ -18,7 +20,7 @@ function diagnosticCode(error, stage) {
   if (error.code === 8 || /resource.exhausted|quota/i.test(message)) return 'AUTH_QUOTA_EXCEEDED';
   return stage === 'initialize' ? 'AUTH_INITIALIZATION_FAILED' : stage === 'rate-limit' ? 'AUTH_STORAGE_FAILED' : 'AUTH_OPERATION_FAILED';
 }
-const productionOrigins = ['https://wayfarer-website.vercel.app', 'https://wayfarer-2223.web.app', 'https://wayfarer-2223.firebaseapp.com'];
+const productionOrigins = ['https://wayfarer-website.vercel.app', 'https://wayfarer-11-2026.web.app', 'https://wayfarer-11-2026.firebaseapp.com'];
 const header = (request, name) => {
   const value = request.headers?.[name.toLowerCase()];
   return Array.isArray(value) ? value[0] : value;
@@ -55,12 +57,17 @@ function createHttpHandler({ operation, getService, allowedOrigins = productionO
     } catch { return res.status(400).json({ error: 'Invalid request body.' }); }
     let stage = 'initialize';
     try {
-      const service = getService();
-      stage = 'rate-limit';
-      await service.rateLimit(req, operation);
-      stage = operation;
       const bearer = header(req, 'authorization')?.match(/^Bearer (.+)$/)?.[1];
-      return res.status(200).json(await service.bridge[operation](body, bearer));
+      validateRequest(operation, body, bearer);
+      trafficGate(req, operation);
+      const service = getService();
+      const execute = async () => {
+        stage = 'rate-limit';
+        await service.rateLimit(req, operation);
+        stage = operation;
+        return service.bridge[operation](body, bearer);
+      };
+      return res.status(200).json(await (service.run ? service.run(execute) : execute()));
     } catch (error) {
       if (error instanceof BridgeError) return res.status(error.status).json({ error: error.message });
       if (error.code === 'AUTH_CONFIG_MISSING') return res.status(503).json({ error: 'Desktop sign-in is not configured yet. Please try again later.' });

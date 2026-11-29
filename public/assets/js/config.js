@@ -1,11 +1,11 @@
 // Firebase browser configuration is public. Access is controlled by Firebase
 // rules and the backend's preview allowlist, never by hiding this API key.
 export const firebaseConfig = {
-  apiKey: 'AIzaSyA80wLTaOTIWgX3S7EwSkqNFYEzTGwALbM',
-  authDomain: 'wayfarer-2223.firebaseapp.com',
-  projectId: 'wayfarer-2223',
-  storageBucket: 'wayfarer-2223.firebasestorage.app',
-  messagingSenderId: '257004977110',
-  appId: '1:257004977110:web:ef2265be101b2d1c37c277'
+  apiKey: 'AIzaSyAjvVWTlGD1RP_RWDczvZqU356K8pDJAT4',
+  authDomain: 'wayfarer-11-2026.firebaseapp.com',
+  projectId: 'wayfarer-11-2026',
+  storageBucket: 'wayfarer-11-2026.firebasestorage.app',
+  messagingSenderId: '690061890842',
+  appId: '1:690061890842:web:c5d4855edd7d199ba1c8a3'
 };
 export const handoffBase = '/api/auth';
